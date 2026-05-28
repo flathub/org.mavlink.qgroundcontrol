@@ -22,6 +22,7 @@ modules:
     buildsystem: cmake-ninja
     builddir: true
     config-opts:
+      - -DCMAKE_POLICY_VERSION_MINIMUM=3.5
       - -D BUILD_SHARED_LIBS=OFF
       - -D OpenGL_GL_PREFERENCE=GLVND
       - -D BUILD_TESTING=OFF
