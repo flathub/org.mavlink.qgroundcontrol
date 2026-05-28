@@ -1,6 +1,6 @@
 app-id: org.mavlink.qgroundcontrol
 runtime: org.kde.Platform
-runtime-version: 5.15-24.08
+runtime-version: 5.15-25.08
 sdk: org.kde.Sdk
 command: QGroundControl
 rename-appdata-file: org.mavlink.qgroundcontrol.metainfo.xml
@@ -19,17 +19,10 @@ finish-args:
 
 modules:
   - name: QGroundControl
-    sources:
-      - type: git
-        url: https://github.com/mavlink/qgroundcontrol.git
-        tag: v4.4.4
-        # x-checker-data:
-        #   type: git
-        #   tag-pattern: ^v([\d.]+)$
-        # commit: b809674075f9c12ee4830a5ca824308d249b7ae4
     buildsystem: cmake-ninja
     builddir: true
     config-opts:
+      - -DCMAKE_POLICY_VERSION_MINIMUM=3.5
       - -D BUILD_SHARED_LIBS=OFF
       - -D OpenGL_GL_PREFERENCE=GLVND
       - -D BUILD_TESTING=OFF
@@ -41,3 +34,11 @@ modules:
       - /share/shapelib
       - '*.a'
       - '*.cmake'
+    sources:
+      - type: git
+        url: https://github.com/mavlink/qgroundcontrol.git
+        tag: v4.4.4
+        # x-checker-data:
+        #   type: git
+        #   tag-pattern: ^v([\d.]+)$
+        # commit: b809674075f9c12ee4830a5ca824308d249b7ae4
