@@ -19,14 +19,6 @@ finish-args:
 
 modules:
   - name: QGroundControl
-    sources:
-      - type: git
-        url: https://github.com/mavlink/qgroundcontrol.git
-        tag: v4.4.4
-        # x-checker-data:
-        #   type: git
-        #   tag-pattern: ^v([\d.]+)$
-        # commit: b809674075f9c12ee4830a5ca824308d249b7ae4
     buildsystem: cmake-ninja
     builddir: true
     config-opts:
@@ -41,3 +33,11 @@ modules:
       - /share/shapelib
       - '*.a'
       - '*.cmake'
+    sources:
+      - type: git
+        url: https://github.com/mavlink/qgroundcontrol.git
+        tag: v4.4.4
+        # x-checker-data:
+        #   type: git
+        #   tag-pattern: ^v([\d.]+)$
+        # commit: b809674075f9c12ee4830a5ca824308d249b7ae4
